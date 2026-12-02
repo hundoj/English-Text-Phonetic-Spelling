@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Text ↔ Phonetic Spelling</title>
+  <style>
+    body {
+      font: 16px system-ui, sans-serif;
+      max-width: 700px;
+      margin: 39px auto;
+      padding: 0 16px;
+      color: #222;
+    }
+
+    texta {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 110px;
+      margin: 8px 0 16px;
+      padding: 11px;
+      font: inherit;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin: 0 8px 12px 0;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .note {
+      color: #555;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>English Text ↔ Phonetic Spelling</h1>
+
+  <label for="i">English text or phonetic spelling</label>
+  <texta id="i" placeholder="hello"></texta>
+
+  <button id="f">Text → Phonetic spelling</button>
+  <button id="r">Phonetic spelling → Text</button>
+
+  <label for="o">RESULT</label>
+  <texta id="o" readonly></texta>
+
+  <p class="note">
+    this is very basic. do not use it when it depends on the tool.
+    reverse conversion may not reproduce the original spelling.
+    by the way nice tool to produce alternative spelling for any word.
+  </p>
+
+  <script>
+    // the rules: american english-based
+    const textToPhonetic = [
+      [/tion\b/gi, "ʃən"],
+      [/tch/gi, "tʃ"],
+      [/sh/gi, "ʃ"],
+      [/ch/gi, "tʃ"],
+      [/th/gi, "θ"],
+      [/ph/gi, "f"],
+      [/ng/gi, "ŋ"],
+      [/ee|ea/gi, "iː"],
+      [/oo/gi, "uː"],
+      [/ai|ay/gi, "eɪ"],
+      [/oi|oy/gi, "ɔɪ"],
+      [/ou|ow/gi, "aʊ"],
+      [/igh/gi, "aɪ"],
+      [/c(?=[eiy])/gi, "s"],
+      [/c/gi, "k"],
+      [/g(?=[eiy])/gi, "dʒ"],
+      [/j/gi, "dʒ"],
+      [/y\b/gi, "i"],
+      [/y/gi, "j"],
+      [/x/gi, "ks"],
+      [/a/gi, "æ"],
+      [/e/gi, "ɛ"],
+      [/i/gi, "ɪ"],
+      [/o/gi, "ɑ"],
+      [/u/gi, "ʌ"]
+    ];
+
+    const phoneticToText = [
+      [/dʒ/g, "j"],
+      [/tʃ/g, "ch"],
+      [/ʃ/g, "sh"],
+      [/θ/g, "th"],
+      [/ŋ/g, "ng"],
+      [/iː/g, "ee"],
+      [/uː/g, "oo"],
+      [/eɪ/g, "ay"],
+      [/aɪ/g, "igh"],
+      [/ɔɪ/g, "oy"],
+      [/aʊ/g, "ow"],
+      [/oʊ/g, "o"],
+      [/æ/g, "a"],
+      [/ɛ/g, "e"],
+      [/ɪ/g, "i"],
+      [/ɑ/g, "o"],
+      [/ʌ/g, "u"],
+      [/ks/g, "x"]
+    ];
+
+    function convert(text, rules) {
+      let result = text.toLowerCase();
+
+      for (const [pattern, replacement] of rules) {
+        result = result.replace(pattern, replacement);
+      }
+
+      return result;
+    }
+
+    document.getElementById("f").addEventListener("click", () => {
+      const input = document.getElementById("i").value;
+      document.getElementById("o").value =
+        convert(input, textToPhonetic);
+    });
+
+    document.getElementById("r").addEventListener("click", () => {
+      const input = document.getElementById("i").value;
+      document.getElementById("o").value =
+        convert(input, phoneticToText);
+    });
+  </script>
+</body>
+</html>
