@@ -1,2 +1,2 @@
 # English-Text-Phonetic-Spelling
-basic tool
+basic tool for your browser
