@@ -13,8 +13,9 @@
       color: #222;
     }
 
-    texta {
+    textarea {
       box-sizing: border-box;
+      display: block;
       width: 100%;
       min-height: 110px;
       margin: 8px 0 16px;
@@ -38,14 +39,18 @@
 <body>
   <h1>English Text ↔ Phonetic Spelling</h1>
 
-  <label for="i">English text or phonetic spelling</label>
-  <texta id="i" placeholder="hello"></texta>
+  <label for="englishInput">English text</label>
+  <textarea id="englishInput" placeholder="hello"></textarea>
 
   <button id="f">Text → Phonetic spelling</button>
+
+  <label for="phoneticInput">Phonetic spelling</label>
+  <textarea id="phoneticInput" placeholder="Type phonetic spelling here"></textarea>
+
   <button id="r">Phonetic spelling → Text</button>
 
   <label for="o">RESULT</label>
-  <texta id="o" readonly></texta>
+  <textarea id="o" readonly></textarea>
 
   <p class="note">
     this is very basic. do not use it when it depends on the tool.
@@ -84,6 +89,7 @@
     ];
 
     const phoneticToText = [
+      [/ʃən/g, "tion"],
       [/dʒ/g, "j"],
       [/tʃ/g, "ch"],
       [/ʃ/g, "sh"],
@@ -115,13 +121,13 @@
     }
 
     document.getElementById("f").addEventListener("click", () => {
-      const input = document.getElementById("i").value;
+      const input = document.getElementById("englishInput").value;
       document.getElementById("o").value =
         convert(input, textToPhonetic);
     });
 
     document.getElementById("r").addEventListener("click", () => {
-      const input = document.getElementById("i").value;
+      const input = document.getElementById("phoneticInput").value;
       document.getElementById("o").value =
         convert(input, phoneticToText);
     });
